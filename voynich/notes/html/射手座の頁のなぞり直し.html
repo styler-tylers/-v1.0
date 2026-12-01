@@ -75,6 +75,13 @@ details summary { cursor: pointer; font-size: 14px; color: var(--ink-2); }
 
 <div id="cards" class="wrap" style="gap:24px"></div>
 
+<section class="card" aria-labelledby="h-list" id="listbox">
+  <h2 id="h-list">判定の一覧</h2>
+  <p class="note">選んだ判定は、このブラウザの中にもすぐ残ります（開き直しても消えません）。保存がうまくいかないときは、「一覧をコピー」を押して、チャットに貼ってください。</p>
+  <pre id="listtext" style="white-space:pre-wrap;font-family:var(--mono);font-size:14px;margin:0;background:var(--ground);border:1px solid var(--rule);padding:12px;min-height:3em"></pre>
+  <div class="row"><button type="button" id="copybtn">一覧をコピー</button><span class="saved" id="copymsg"></span></div>
+</section>
+
 <footer>
   <span>画像: Beinecke Rare Book and Manuscript Library, Yale University, MS 408（IIIF, パブリックドメイン）。</span>
   <span>升の選び方と判断の基準は、判定の前に研究のノート（第 295 節）に記録してあります。判定が済んだら、伏せた選び方と照らし合わせます。</span>
@@ -171,4 +178,39 @@ render();
   } catch (e) { clearTimeout(timer); setStatus("保存した判定を読めませんでした（" + (e?.code || "不明") + "）"); }
   render();
 })();
+
+// 第 296 節の後の直し: 判定をブラウザの中にも残し、一覧を出す（保存先に届かなくても消えないように）
+const LS = "f73v-judgments-v1";
+function lsGet() { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) { return {}; } }
+function lsSet(v) { try { localStorage.setItem(LS, JSON.stringify(v)); } catch (e) {} }
+const LABEL = { yes: "なぞり直しに見える", no: "見えない", unk: "分からない" };
+function listUpdate() {
+  const v = lsGet();
+  const by = { yes: [], unk: [], no: [] };
+  DATA.forEach((p, i) => { const s = v[p.id]; if (s && by[s]) by[s].push(i + 1); });
+  const n = Object.values(v).length;
+  document.getElementById("listtext").textContent =
+    `射手座の頁の判定（${n} / ${DATA.length} 升）\n` +
+    `なぞり直しに見える: ${by.yes.join(", ") || "なし"}\n分からない: ${by.unk.join(", ") || "なし"}\n見えない: ${by.no.join(", ") || "なし"}`;
+}
+function restore() {
+  const v = lsGet();
+  for (const [id, val] of Object.entries(v)) {
+    const r = document.querySelector(`input[name="sim-${id}"][value="${val}"]`);
+    if (r && !document.querySelector(`input[name="sim-${id}"]:checked`)) r.checked = true;
+  }
+  listUpdate();
+}
+const _render0 = render;
+render = function () { _render0(); restore(); };
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t && t.name && t.name.startsWith("sim-")) { const v = lsGet(); v[t.name.slice(4)] = t.value; lsSet(v); listUpdate(); }
+});
+document.getElementById("copybtn").addEventListener("click", async () => {
+  const txt = document.getElementById("listtext").textContent, m = document.getElementById("copymsg");
+  try { await navigator.clipboard.writeText(txt); m.textContent = "コピーしました。チャットに貼ってください"; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById("listtext")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); m.textContent = "コピーできなかったので、一覧を選択しました。長押しでコピーしてください"; }
+});
+restore();
 </script>
