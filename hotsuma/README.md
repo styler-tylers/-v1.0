@@ -5,10 +5,14 @@
 | ファイル | 内容 |
 |---|---|
 | `notes/原文の入手先.md` | 第 1 回: 写本・影印本・Web 上の翻字の所在と、次の作業 |
+| `notes/カナ読みの出どころと検証.md` | 第 2 回: カナ読みの出どころ（写本の朱の振り仮名・字の作り）と、上代の音韻との照合 |
 | `sources_naikaku.tsv` | 国立公文書館 内閣文庫本（207-0417, 12 冊）の冊ごとの URL・IIIF マニフェスト・コマ数 |
 | `fetch_naikaku.py` | 内閣文庫本の画像を IIIF から取得（標準ライブラリのみ） |
+| `fetch_mikai.py` | 翻字サイトから全 40 アヤの各行のカナを集める → `data/mikai_kana.json` |
+| `phonology_check.py` | カナ読みを日本語の音韻史と照らす（音の数・ン・オ/ヲ・エ/ヱ・ハ行転呼） |
 
 ```sh
+python3 hotsuma/fetch_mikai.py && python3 hotsuma/phonology_check.py   # 第 2 回の検査
 python3 hotsuma/fetch_naikaku.py --list               # 冊ごとのコマ数
 python3 hotsuma/fetch_naikaku.py --vol 1 --width 1600 # 第 1 冊を取得 → hotsuma/data/naikaku/vol01/
 ```
