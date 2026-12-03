@@ -32,6 +32,11 @@ BOOKS = {
                "Kerner『プレフォルストの女見者』1829"),
     "steiner": ("rudolf-steiner", "rudolf-steiner-die-philosophie-der-freiheit",
                 "Steiner『自由の哲学』1894"),
+    # 第 11 回: 声の体験の文章と再現の確かめ
+    "hildegard": ("hildegard-von-bingen", "der-weg-der-welt",
+                  "Hildegard von Bingen『Der Weg der Welt』（Scivias の抄訳、Lascar 訳 1929）"),
+    "lorber2": ("jakob-lorber", "robert-blum-im-jenseits-band-2",
+                "Lorber『ロベルト・ブルム 彼岸にて』第 2 巻"),
 }
 # 第 8 回: 語のベクトルを作る参照の本（比べる本と同じ作家を除き、1 作家 1 冊）
 REFERENCE = {

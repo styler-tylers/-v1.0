@@ -5,13 +5,15 @@
 
 起こしたときに新字に直した字があるため、符号の語は旧字と新字の両方を含める。
 
-使い方: python3 perception/kitsune_cases.py
+使い方: python3 perception/kitsune_cases.py         # 第 9 回
+      python3 perception/kitsune_cases.py --r12   # 第 12 回（遺伝と名づけ）
 """
 import collections
 import csv
 import math
 import os
 import re
+import sys
 
 PATH = os.path.join(os.path.dirname(__file__), "kitsune_cases.tsv")
 
@@ -129,5 +131,39 @@ def main():
         print(f"  {grp}: 全治 {z}/{len(v)} ({z / len(v):.0%})")
 
 
+LABELED = r"周囲|周圍|祈祷|祈禱|ツケラル|加持"  # 第 9 回で定めた「名づけ」の語
+
+
+def round12():
+    """第 12 回: 事前の記録（第12回の事前の記録（狐憑病新論の遺伝と名づけ））の問い。"""
+    rows = load()
+    her = [r["遺伝"] not in ("不明", "無シ", "ナシ") for r in rows]
+    n = sum(her)
+    print(f"予想 1: 遺伝あり {n}/{len(rows)} = {n / len(rows):.1%}（門脇 63.7%）")
+    known = [r for r in rows if r["遺伝"] != "不明"]
+    k = sum(r["遺伝"] not in ("無シ", "ナシ") for r in known)
+    print(f"  （事後: 遺伝の欄が不明の例を除くと {k}/{len(known)} = {k / len(known):.1%}）")
+
+    print("\n予想 2: 名づけの例とほかの例の全治の率")
+    lab = lambda r: bool(re.search(LABELED, r["摘要"]))
+    print("  名づけの例:", [r["番号"] for r in rows if lab(r)])
+    table(rows, lab, "名づけ", "ほか")
+    print("  転帰の内訳（名づけ）:", dict(collections.Counter(r["転帰"] for r in rows if lab(r))))
+    print("  事後: 名づけの例の病名:", dict(collections.Counter(r["病証"] for r in rows if lab(r))))
+
+    print("\n予想 3（記述）: 病名ごとの遺伝ありの割合")
+    by = collections.defaultdict(list)
+    for r in rows:
+        by[r["病証"]].append(r)
+    for g, v in sorted(by.items(), key=lambda kv: -len(kv[1])):
+        h = sum(r["遺伝"] not in ("不明", "無シ", "ナシ") for r in v)
+        print(f"  {g:<5} {len(v):>3} 例  遺伝あり {h:>2} ({h / len(v):.0%})")
+    print("\n事後の記述: 遺伝の中身（語を含む例の数）")
+    for w in ["狂", "酒", "卒中", "神経", "癇", "梅毒"]:
+        print(f"  {w}: {sum(w in r['遺伝'] for r in rows)}")
+    print("\n事後の記述: 遺伝ありと全治")
+    table(rows, lambda r: r["遺伝"] not in ("不明", "無シ", "ナシ"), "遺伝あり", "遺伝なし・不明")
+
+
 if __name__ == "__main__":
-    main()
+    round12() if "--r12" in sys.argv else main()
