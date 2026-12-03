@@ -25,7 +25,34 @@ BOOKS = {
                 "Haeckel『神‐自然』1914（世界観・宗教の論）"),
     "freud": ("sigmund-freud", "sigmund-freud-bruchstueck-einer-hysterie-analyse",
               "Freud『あるヒステリー分析の断片』1905（症例の記述）"),
+    # 第 8 回: 宗教・神秘の対照
+    "lorber": ("jakob-lorber", "robert-blum-im-jenseits-band-1",
+               "Lorber『ロベルト・ブルム 彼岸にて』第 1 巻（1850 年代、「内なる声」の口述）"),
+    "kerner": ("justinus-kerner", "die-seherin-von-prevorst",
+               "Kerner『プレフォルストの女見者』1829"),
+    "steiner": ("rudolf-steiner", "rudolf-steiner-die-philosophie-der-freiheit",
+                "Steiner『自由の哲学』1894"),
 }
+# 第 8 回: 語のベクトルを作る参照の本（比べる本と同じ作家を除き、1 作家 1 冊）
+REFERENCE = {
+    "ref_raabe": ("wilhelm-raabe", "unruhige-gaeste", "Raabe『落ち着かない客』1886"),
+    "ref_storm": ("theodor-storm", "hans-und-heinz-kirch", "Storm『ハンスとハインツ・キルヒ』1882"),
+    "ref_schnitzler": ("arthur-schnitzler", "arthur-schnitzler-der-weg-ins-freie", "Schnitzler『自由への道』1908"),
+    "ref_simmel": ("georg-simmel", "hauptprobleme-der-philosophie", "Simmel『哲学の根本問題』1910"),
+    "ref_huch": ("ricarda-huch", "die-romantik-i-bluethezeit-der-romantik", "Huch『ロマン派 I』1899"),
+    "ref_rosegger": ("peter-rosegger", "der-gottsucher", "Rosegger『神を求める者』1883"),
+    "ref_ganghofer": ("ludwig-ganghofer", "das-schweigen-im-walde", "Ganghofer『森の沈黙』1899"),
+    "ref_hauptmann": ("gerhart-hauptmann", "atlantis", "Hauptmann『アトランティス』1912"),
+    "ref_hmann": ("heinrich-mann", "der-untertan", "H. Mann『臣下』1914/18"),
+    "ref_ebner": ("marie-von-ebner-eschenbach", "marie-von-ebner-eschenbach-das-gemeindekind", "Ebner-Eschenbach『村の子』1887"),
+    "ref_suttner": ("bertha-von-suttner", "die-waffen-nieder", "Suttner『武器を捨てよ』1889"),
+    "ref_boelsche": ("wilhelm-boelsche", "festlaender-und-meere-im-wechsel-der-zeiten", "Bölsche『時代の移り変わりの中の大陸と海』1913"),
+    "ref_freytag": ("gustav-freytag", "erinnerungen-aus-meinem-leben", "Freytag『わが生涯の回想』1887"),
+    "ref_wassermann": ("jakob-wassermann", "caspar-hauser-oder-die-traegheit-des-herzens", "Wassermann『カスパー・ハウザー』1908"),
+    "ref_thoma": ("ludwig-thoma", "andreas-voest", "Thoma『アンドレアス・フェスト』1905"),
+    "ref_salome": ("lou-andreas-salome", "ruth", "Andreas-Salomé『ルート』1895"),
+}
+BOOKS.update(REFERENCE)
 OUT = os.path.join(os.path.dirname(__file__), "data")
 
 

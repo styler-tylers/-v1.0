@@ -9,8 +9,13 @@
 | `precision_model.py` | 第 4 回 予測の重みモデル。4 つの課題の報告をつまみ 1〜3 個で再現できるか | `python3 perception/precision_model.py`（感度の確認は `--dprime 2`） |
 | `fetch_texts.py` | 第 6 回 Projekt Gutenberg-DE から本文を取得し `data/` に保存（`data/` は git に入れない） | `python3 perception/fetch_texts.py` |
 | `coherence.py` | 第 6 回 文章のつながり（Bedi ら 2015 の指標） | `python3 perception/coherence.py`（事後の確認は `--trim` `--lexical` `--no-target-training` `--chapters`） |
+| `precision_model2.py` | 第 7 回 予測と感覚の確かさを分けたモデル（πs・πa・πh） | `python3 perception/precision_model2.py` |
+| `uniformity.py` | 第 8 回 一様さは妄想に特有か（宗教・神秘の対照、参照の本だけの語のベクトル） | `python3 perception/uniformity.py` |
+| `kitsune_cases.py` | 第 9 回 『狐憑病新論』の症例の表（`kitsune_cases.tsv`、113 例）の符号化と検定 | `python3 perception/kitsune_cases.py` |
 
 『狐憑病新論』の OCR の全文は NDL の次世代デジタルライブラリーの API から取得した:
 `curl -s "https://lab.ndl.go.jp/dl/api/book/fulltext-json/759870" -o perception/data/kitsune_759870.json`
+
+`kitsune_cases.tsv` は原本の画像（IIIF: `https://dl.ndl.go.jp/api/iiif/759870/R00000NN/full/full/0/default.jpg`、NN = 73〜81）から目で起こした。患者の姓は起こしていない。
 
 必要なもの: Python 3、numpy
