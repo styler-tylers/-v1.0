@@ -6,9 +6,11 @@
 事前の記録: notes/2026-12-03 知覚の違い 第7回の事前の記録（予測と感覚の確かさを分けたモデル）.md
 
 使い方: python3 perception/precision_model2.py
+      python3 perception/precision_model2.py --low-threshold   # 第 13 回: R1 を逆向き（閾値が低い）にする
 """
 import itertools
 import math
+import sys
 
 import numpy as np
 
@@ -46,10 +48,11 @@ def direction(ps, pa, ph):
     return tuple(int(np.sign(round(v - b, 12))) for v, b in zip(vals, BASE)), vals
 
 
-TARGET = (1, 1, 1)
+TARGET = (-1, 1, 1) if "--low-threshold" in sys.argv else (1, 1, 1)
 
 
 def main():
+    print(f"目標の向き（R1, R2, R3）: {TARGET}")
     print(f"基準: 閾値 {BASE[0]:.3f}, 条件づけ幻聴の率 {BASE[1]:.3f}, 手がかりの重み {BASE[2]:.3f}\n")
     # MA: πa = πh = πp
     hits_a, best_a = [], 0
@@ -75,6 +78,9 @@ def main():
         print(f"  log2 πa の範囲 {h[:, 1].min():+.2f}〜{h[:, 1].max():+.2f}")
         print(f"  log2 πh の範囲 {h[:, 2].min():+.2f}〜{h[:, 2].max():+.2f}")
         print(f"  すべての点で πs < 1: {bool(np.all(h[:, 0] < 0))}")
+        print(f"  すべての点で πs > 1: {bool(np.all(h[:, 0] > 0))}")
+        print(f"  すべての点で πa > πs: {bool(np.all(h[:, 1] > h[:, 0]))}（割合 {np.mean(h[:, 1] > h[:, 0]):.2f}）")
+        print(f"  すべての点で πh < πs: {bool(np.all(h[:, 2] < h[:, 0]))}")
         print(f"  すべての点で log2 πh < log2 πs（πh は πs より大きく下がる）: {bool(np.all(h[:, 2] < h[:, 0]))}")
         print(f"  πa が下がる（log2 πa < 0）点の割合: {np.mean(h[:, 1] < 0):.2f}")
         print(f"  πa が基準のまま（log2 πa = 0）の点がある: {bool(np.any(h[:, 1] == 0))}")

@@ -9,9 +9,10 @@
 | `precision_model.py` | 第 4 回 予測の重みモデル。4 つの課題の報告をつまみ 1〜3 個で再現できるか | `python3 perception/precision_model.py`（感度の確認は `--dprime 2`） |
 | `fetch_texts.py` | 第 6 回 Projekt Gutenberg-DE から本文を取得し `data/` に保存（`data/` は git に入れない） | `python3 perception/fetch_texts.py` |
 | `coherence.py` | 第 6 回 文章のつながり（Bedi ら 2015 の指標） | `python3 perception/coherence.py`（事後の確認は `--trim` `--lexical` `--no-target-training` `--chapters`） |
-| `precision_model2.py` | 第 7 回 予測と感覚の確かさを分けたモデル（πs・πa・πh） | `python3 perception/precision_model2.py` |
+| `precision_model2.py` | 第 7 回 予測と感覚の確かさを分けたモデル（πs・πa・πh）。第 13 回 閾値が低い場合 | `python3 perception/precision_model2.py`（第 13 回は `--low-threshold`） |
 | `uniformity.py` | 第 8 回 一様さは妄想に特有か（宗教・神秘の対照、参照の本だけの語のベクトル） | `python3 perception/uniformity.py` |
 | `kitsune_cases.py` | 第 9 回 『狐憑病新論』の症例の表（`kitsune_cases.tsv`、113 例）の符号化と検定。第 12 回 遺伝と名づけ | `python3 perception/kitsune_cases.py`（第 12 回は `--r12`） |
+| `memoir.py` | 第 14 回 危機の手記と同じ作家の対照（Strindberg、Nerval） | `python3 perception/memoir.py` |
 | `uniformity2.py` | 第 11 回 声の体験の文章と主題の語 | `python3 perception/uniformity2.py`（事後の確かめは `--weighted`） |
 
 『狐憑病新論』の OCR の全文は NDL の次世代デジタルライブラリーの API から取得した:

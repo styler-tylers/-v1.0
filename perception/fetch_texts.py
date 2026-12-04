@@ -37,6 +37,13 @@ BOOKS = {
                   "Hildegard von Bingen『Der Weg der Welt』（Scivias の抄訳、Lascar 訳 1929）"),
     "lorber2": ("jakob-lorber", "robert-blum-im-jenseits-band-2",
                 "Lorber『ロベルト・ブルム 彼岸にて』第 2 巻"),
+    # 第 14 回: 危機の手記と同じ作家の対照（nerval は本全体を取り、章で分ける）
+    "strindberg_inferno": ("johan-august-strindberg", "inferno",
+                           "Strindberg『Inferno』1897（Morgenstern 訳）"),
+    "strindberg_beichte": ("johan-august-strindberg", "die-beichte-eines-thoren",
+                           "Strindberg『Die Beichte eines Thoren』（1894 年の独訳）"),
+    "nerval": ("gerard-de-nerval", "erzaehlungen",
+               "Nerval『Erzählungen』（Wolfenstein 訳 1921。章 6・7 が Aurelia）"),
 }
 # 第 8 回: 語のベクトルを作る参照の本（比べる本と同じ作家を除き、1 作家 1 冊）
 REFERENCE = {
