@@ -44,6 +44,10 @@ BOOKS = {
                            "Strindberg『Die Beichte eines Thoren』（1894 年の独訳）"),
     "nerval": ("gerard-de-nerval", "erzaehlungen",
                "Nerval『Erzählungen』（Wolfenstein 訳 1921。章 6・7 が Aurelia）"),
+    # 第 20 回: ニーチェの最後の年（『道徳の系譜』は Projekt Gutenberg-DE に無いため、事前の記録どおり Jenseits を対照の主にする）
+    "nietzsche_ecce": ("friedrich-wilhelm-nietzsche", "ecce-homo", "Nietzsche『Ecce Homo』1888"),
+    "nietzsche_jenseits": ("friedrich-wilhelm-nietzsche", "jenseits-von-gut-und-boese",
+                           "Nietzsche『Jenseits von Gut und Böse』1886"),
 }
 # 第 8 回: 語のベクトルを作る参照の本（比べる本と同じ作家を除き、1 作家 1 冊）
 REFERENCE = {
