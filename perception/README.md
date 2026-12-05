@@ -16,6 +16,7 @@
 | `precision_model3.py` | 第 16 回 判断の基準 b を加えたモデル（Powers 2017 と Benrimoh 2024） | `python3 perception/precision_model3.py` |
 | `schreber_chapters.py` | 第 17 回 シュレーバーの体系の章・体験の章・本文だけ・付録 | `python3 perception/schreber_chapters.py` |
 | `nietzsche.py` | 第 20 回 ニーチェの最後の年（Ecce Homo と善悪の彼岸） | `python3 perception/nietzsche.py` |
+| `systematic.py` | 第 22 回 体系を持つ書き手の対照（Fichte・Stirner・Schleiermacher・Hegel） | `python3 perception/systematic.py` |
 | `uniformity2.py` | 第 11 回 声の体験の文章と主題の語 | `python3 perception/uniformity2.py`（事後の確かめは `--weighted`） |
 
 『狐憑病新論』の OCR の全文は NDL の次世代デジタルライブラリーの API から取得した:

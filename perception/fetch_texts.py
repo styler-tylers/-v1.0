@@ -48,6 +48,13 @@ BOOKS = {
     "nietzsche_ecce": ("friedrich-wilhelm-nietzsche", "ecce-homo", "Nietzsche『Ecce Homo』1888"),
     "nietzsche_jenseits": ("friedrich-wilhelm-nietzsche", "jenseits-von-gut-und-boese",
                            "Nietzsche『Jenseits von Gut und Böse』1886"),
+    # 第 22 回: 体系を持つ書き手の対照（事前の記録の候補のうち、Projekt Gutenberg-DE にあったもの）
+    "sys_fichte": ("johann-gottlieb-fichte", "die-bestimmung-des-menschen", "Fichte『人間の使命』1800"),
+    "sys_stirner": ("max-stirner", "der-einzige-und-sein-eigentum", "Stirner『唯一者とその所有』1844"),
+    "sys_schleiermacher": ("friedrich-schleiermacher", "ueber-die-religion", "Schleiermacher『宗教について』1799"),
+    "sys_hegel": ("georg-wilhelm-friedrich-hegel", "phaenomenologie-des-geistes", "Hegel『精神現象学』1807"),
+    # 第 24 回: ゴッホの手紙
+    "vangogh": ("vincent-van-gogh", "briefe", "van Gogh『Briefe』（独訳）"),
 }
 # 第 8 回: 語のベクトルを作る参照の本（比べる本と同じ作家を除き、1 作家 1 冊）
 REFERENCE = {
